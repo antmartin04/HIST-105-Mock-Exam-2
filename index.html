@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US History Mock Exam: Lectures 16–20</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#cfcbc0;--ok:#1f6b3a;--okbg:#e4f2e8;--no:#9c2b2b;--nobg:#f9e6e4;--ink:#22304a}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--fg:#ecebe6;--mut:#a3a199;--line:#3a3b40;--ok:#7ed39b;--okbg:#18301f;--no:#f09a94;--nobg:#3a1f1e;--ink:#9db4e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+header{border-bottom:3px double var(--fg);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:1.6rem;margin:0 0 6px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:.9rem}
+.bar{height:6px;background:var(--line);margin:12px 0 0}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.part{font-weight:bold;color:var(--ink);margin:0 0 10px;font-size:1rem}
+.q{font-size:1.15rem;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:10px 14px;margin:0 0 9px;cursor:pointer;border-radius:3px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opt b{display:inline-block;width:1.6em}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ink);background:var(--okbg)}
+.fb.bad{background:var(--nobg);border-color:var(--no)}
+.fb strong{display:block}
+.btn{font:inherit;background:var(--ink);color:var(--bg);border:0;padding:10px 22px;margin-top:16px;cursor:pointer;border-radius:3px}
+.score{font-size:2.4rem;margin:8px 0}
+ul{padding-left:20px}li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>US History Mock Exam: Lectures 16–20</h1>
+<div class="meta"><span>Westward Expansion to the Road to Civil War</span><span id="tally"></span></div>
+<div class="bar"><i id="prog"></i></div>
+</header>
+<section id="stage"></section>
+</main>
+<script>
+// MC: [question, [options], correctIndex, explanation]
+const MC=[
+["The idea that the West was a “vacant space” is a myth. Who already lived there?",["Only fur traders","Indigenous Americans and Mexican families","Only Mormon settlers","Nobody; it was abandoned"],1,"Indigenous peoples and Mexican families had lived on the land for centuries."],
+["Narcissa Whitman is significant because she:",["Founded the Homestead Act","Led the Union Pacific","Was the first woman to attempt the Oregon Trail trip, when many doubted women and wagons could make it","Discovered gold in California"],2,"She and Marcus Whitman helped show women and wagons could make the trip."],
+["Which best defines Manifest Destiny?",["Belief that US expansion was both justified and inevitable","A treaty with Mexico","A law giving land to settlers","A plan to end slavery in the territories"],0,"It was the belief that expansion was justified and inevitable, tied to religion, practicality, and racism."],
+["Which was NOT a justification used for Manifest Destiny?",["God-given right to expand","New exports and becoming a world power","Belief that Americans could “fix” land from lesser peoples","Respect for Native land claims"],3,"Justifications were religion, practicality, and racism; Native land claims were ignored."],
+["Which railroad built east from Sacramento, and with what laborers?",["Union Pacific, Irish","Central Pacific, Chinese","Central Pacific, Irish","Union Pacific, Chinese"],1,"Central Pacific (Chinese laborers) went east; Union Pacific (Irish laborers) went west from the Missouri."],
+["The transcontinental railroad was completed in 1869 at:",["St. Louis, MO","Sacramento, CA","Promontory Point, UT","Omaha, NE"],2,"The two lines met at Promontory Point, Utah in 1869."],
+["Under the Homestead Act (1862), a settler could get:",["160 acres by living on and working it for 5 years","640 acres for free","80 acres for 10 years","Land only if they were a veteran"],0,"160 acres for a small fee (about $18) after 5 years of living on and working the land."],
+["The “Safety Valve Theory” claimed that:",["The West would protect the US from foreign invasion","Moving West would relieve city problems like crime and poverty","Railroads would end slavery","Tariffs would pay for expansion"],1,"People believed going West would solve city problems and offer a better life."],
+["The 1887 Dawes Act aimed to:",["Give tribes more collective land","End the Indian Wars","Make Native land individually owned and push assimilation (school, “forgetting” culture) in exchange for citizenship","Create the Oklahoma Land Rush"],2,"Reservations were broken into individually owned plots, with citizenship tied to accepting American ways."],
+["Wounded Knee (1890) took place at which reservation, involving which unit?",["Pine Ridge; US Army 7th Cavalry","Standing Rock; 1st Infantry","Pine Ridge; Texas Rangers","Fort Laramie; 7th Cavalry"],0,"Wounded Knee was at the Pine Ridge Indian Reservation, involving the 7th Cavalry Regiment."],
+["The Oklahoma Land Rush (April 22, 1889) opened about how much land that previously belonged to Native peoples?",["19,000 acres","190,000 acres","1.9 million acres","190 million acres"],2,"About 1.9 million acres, with ~50,000 people waiting at the border."],
+["Why did Americans in Mexican Texas move toward revolt?",["Mexico banned slavery and raised taxes, and restricted American immigration","Spain invaded Texas","Mexico gave them too much land","Britain promised them independence"],0,"Slavery was illegal in Mexico, and Mexico limited immigration and imposed taxes. Texas declared independence in 1836."],
+["Polk’s supporters’ slogan “54º 40’ or Fight!” concerned which territory, and what was the outcome?",["Texas; war with Mexico","Oregon; compromise at the 49th parallel","California; purchase","Cuba; Ostend Manifesto"],1,"Polk did not get 54º 40’ nor fight Britain; the border settled at the 49th parallel."],
+["Henry Clay (Whig) differed from Polk in the Election of 1844 because Clay:",["Wanted to annex Texas immediately by force","Would not use force to annex land","Supported 54º 40’ or fight","Was a Jacksonian Democrat"],1,"Clay wouldn’t use force to annex land. Polk won, and Texas joined the US."],
+["John O’Reilly and the San Patricios were:",["Irish immigrants who switched from the US to the Mexican army","Texas Rangers","Mexican generals","Nativist leaders"],0,"Anti-Catholic nativism and promises of land and glory led Irish immigrants to defect."],
+["Which general captured Vera Cruz (March 1847) and Mexico City (Sept 1847)?",["Zachary Taylor","Winfield Scott","Stephen Kearny","Andrew Jackson"],1,"Winfield Scott. Taylor fought the stalemate at Buena Vista (Feb 1847)."],
+["The Treaty of Guadalupe Hidalgo (Feb 1848):",["Made the Rio Grande the Texas border and gave the US land from Texas to California for $15 million","Gave Oregon to the US","Ended slavery in Texas","Returned California to Mexico"],0,"The “Dismemberment”: ~2/3 of Mexico’s land. The treaty promised legal and property rights but they were not enforced."],
+["Douglass’s Narrative (1845) helped dispel doubts about his life because it:",["Was written anonymously","Contained detailed, personal accounts with names of many enslavers and enslaved people","Was a work of fiction","Was only about his later life"],1,"The multiple accounts and many names made his story feel real and personal."],
+["Why does Douglass spend so much time on literacy and resistance, not just suffering?",["He wanted to avoid discussing slavery","To push back on the belief that African Americans could not be intelligent, and to inspire","Because he never learned to read until adulthood","To please enslavers"],1,"Literacy (e.g., Sophia Auld teaching him) showed intelligence and balanced suffering with the idea of freedom."],
+["The Wilmot Proviso (David Wilmot, PA) proposed to:",["Abolish slavery everywhere","Outlaw slavery in land gained from Mexico, partly to protect white farmers from labor competition","Protect slavery in all territories","Create popular sovereignty"],1,"It was anti-slavery, not abolitionist, hence the nickname “White Man’s Proviso.”"],
+["John C. Calhoun and the “Fire Eaters” argued that:",["The Proviso was unconstitutional because enslaved people were property","Slavery should end by 1850","Popular sovereignty was too radical","California should be a free state"],0,"They wanted slavery protected and expanded."],
+["In the Election of 1848, the Free Soil Party (with Van Buren) stood for:",["Expanding slavery west","No more slave states or territories","Popular sovereignty","Immediate abolition"],1,"“Free soil, free labor, free men.” Whig Zachary Taylor won."],
+["Which was part of the Compromise of 1850?",["California admitted as a free state","Missouri admitted as slave state","Repeal of the Fugitive Slave Law","Abolition of slavery in DC"],0,"Also: slave trade (not slavery) banned in DC, popular sovereignty in remaining territories, and a harsh Fugitive Slave Law."],
+["The harsh Fugitive Slave Law:",["Was ignored by Northerners","Required Northerners to help recapture fugitives, and created more abolitionists","Freed all runaways","Applied only to the South"],1,"Cases like Anthony Burns, sent back South, turned many Northerners toward abolition."],
+["The Ostend Manifesto (Pierce, 1854) argued that the US should:",["Annex Hawaii","Buy Cuba, or take it by force if Spain refused","Invade Nicaragua","Recognize Mexico"],1,"It claimed Spanish control of Cuba violated the Monroe Doctrine; part of Southern filibustering interest."],
+["The Kansas-Nebraska Act of 1854:",["Strengthened the 36º 30’ line","Eliminated 36º 30’ and used popular sovereignty; proposed by Stephen Douglas amid railroad plans","Banned slavery in Kansas","Was proposed by Lincoln"],1,"It destroyed the Whig Party and led to the Republican Party."],
+["In “Bleeding Kansas,” “border ruffians” were:",["Free-soil settlers","Federal troops","Pro-slavery people who illegally crossed into Kansas to vote","Abolitionist newspaper editors"],2,"They helped pro-slavery forces hold the legislature; free soilers formed a rival government."],
+["In May 1856, Rep. Preston Brooks (SC):",["Shot John Brown","Caned Sen. Charles Sumner (MA) on the Senate floor","Challenged Douglas to a duel","Resigned from Congress"],1,"He beat Sumner nearly to death until the cane shattered; both men were later reelected."],
+["Chief Justice Taney’s Dred Scott decision (1857) held that:",["Black Americans were citizens","Congress could ban slavery in territories","Black Americans were not citizens, and Congress could not ban slavery in the territories","Popular sovereignty was required"],2,"Taney used “original intent” to say Black people had no rights white men must respect."],
+["John Brown’s 1859 raid on Harpers Ferry aimed to:",["Seize an arsenal and arm enslaved people for an uprising","Capture Washington, D.C.","Free Bleeding Kansas","Kill Stephen Douglas"],0,"He was hanged for treason. Earlier, he led the Pottawatomie Massacre in Kansas."]
+];
+// TF: [statement, answer, explanation]
+const TF=[
+["During the California Gold Rush, everyone had the same opportunities regardless of background.",false,"Laws treated groups unequally, e.g., the Foreign Miners’ Tax aimed at the Chinese."],
+["The Homestead Act led to about 270 million acres being claimed.",true,"Distributing land at low cost fueled a population boom."],
+["The Treaty of Guadalupe Hidalgo’s guarantees of legal and property rights were well enforced.",false,"They were not enforced."],
+["Whig President William Henry Harrison died shortly after taking office.",true,"He died of enteric fever, and John Tyler took over."],
+["Frederick Douglass knew his exact birth date.",false,"He did not know when he was born."],
+["The Wilmot Proviso was anti-slavery but not abolitionist.",true,"It targeted slavery’s expansion into the new territories, not slavery itself."],
+["The Compromise of 1850 outlawed slavery in Washington, D.C.",false,"Only the slave trade was outlawed in DC."],
+["Both Charles Sumner and Preston Brooks were reelected after the 1856 caning.",true,"Each was reelected by his own section."],
+["In Dred Scott, Taney ruled that Congress had the power to ban slavery in territories.",false,"He ruled such regulation was unconstitutional."],
+["In the Lincoln-Douglas debates, Douglas said not letting territories choose slavery was undemocratic and called Lincoln an abolitionist.",true,"Douglas pushed popular sovereignty, while Lincoln said the US could not remain half slave and half free."]
+];
+const all=[...MC.map(q=>({t:"mc",q:q[0],o:q[1],a:q[2],e:q[3]})),...TF.map(q=>({t:"tf",q:q[0],o:["True","False"],a:q[1]?0:1,e:q[2]}))];
+let i=0,score=0,wrong=[];
+const $=id=>document.getElementById(id),L="ABCD";
+function show(){
+  if(i>=all.length)return done();
+  const x=all[i],first=x.t==="tf"&&(i===0||all[i-1].t==="mc"),firstMC=i===0;
+  $("tally").textContent="Question "+(i+1)+" of "+all.length+" · Score "+score;
+  $("prog").style.width=(i/all.length*100)+"%";
+  let h="";
+  h+='<p class="part">'+(x.t==="mc"?"Part I: Multiple Choice":"Part II: True / False")+'</p>';
+  h+='<p class="q">'+(i+1)+". "+x.q+"</p>";
+  x.o.forEach((o,k)=>{h+='<button class="opt" data-k="'+k+'">'+(x.t==="mc"?"<b>"+L[k]+".</b>":"")+o+"</button>"});
+  h+='<div id="fb"></div>';
+  $("stage").innerHTML=h;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+}
+function pick(k){
+  const x=all[i],ok=k===x.a,bs=document.querySelectorAll(".opt");
+  bs.forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(ok)score++;else wrong.push(i+1);
+  const ans=x.t==="mc"?L[x.a]+". "+x.o[x.a]:x.o[x.a];
+  $("fb").innerHTML='<div class="fb'+(ok?"":" bad")+'"><strong>'+(ok?"Correct.":"Incorrect.")+" Answer: "+ans+"</strong>"+x.e+'</div><button class="btn" id="nx">'+(i===all.length-1?"See results":"Next question")+"</button>";
+  $("tally").textContent="Question "+(i+1)+" of "+all.length+" · Score "+score;
+  $("nx").focus();
+  $("nx").onclick=()=>{i++;show()};
+}
+function done(){
+  $("prog").style.width="100%";
+  const p=Math.round(score/all.length*100);
+  $("tally").textContent="Finished";
+  $("stage").innerHTML='<p class="part">Results</p><div class="score">'+score+" / "+all.length+" ("+p+"%)</div>"+
+  (wrong.length?"<p>Review these questions:</p><ul><li>"+wrong.map(n=>"Question "+n).join("</li><li>")+"</li></ul>":"<p>Perfect score.</p>")+
+  '<button class="btn" id="re">Retake exam</button>';
+  $("re").onclick=()=>{i=0;score=0;wrong=[];show()};
+}
+show();
+</script>
+</body>
+</html>
